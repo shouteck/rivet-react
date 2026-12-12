@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import React from "react";
@@ -16,7 +18,7 @@ const accordionId = "accord1";
 const customClassName = "custom-style";
 const customPanelClassName = "custom-style-panel";
 
-const onClick = jest.fn();
+const onClick = vi.fn();
 
 describe("<Accordion />", () => {
   describe("Rendering", () => {

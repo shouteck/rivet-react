@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import React from "react";
 import { render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -47,7 +49,7 @@ describe("<BaseHeaderMenuItem/>", () => {
 
     it("should attach onClick handler to itemUrl anchor tag if provided", async () => {
       const testLabel = "Test label";
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <BaseHeaderMenuItem testMode itemUrl="/testHref" onClick={onClick}>
           {testLabel}

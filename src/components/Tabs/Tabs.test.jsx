@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import React from "react";
@@ -14,7 +16,7 @@ const testIds = TestUtils.Tabs;
 const customClassName = "custom-style";
 const customPanelClassName = "custom-style-item";
 const ariaLabel = "Test Label";
-const testCallback = jest.fn();
+const testCallback = vi.fn();
 
 describe("<Tabs />", () => {
   const tabsId = "tablist";

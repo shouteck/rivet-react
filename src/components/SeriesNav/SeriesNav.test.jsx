@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import { within } from "@testing-library/dom";
 import "@testing-library/jest-dom";
@@ -13,11 +15,11 @@ const testIds = TestUtils.SeriesNav;
 
 const customClassName = "custom-style";
 
-const nextClick = jest.fn();
+const nextClick = vi.fn();
 const nextLabel = "next label";
 const nextUrl = "/next";
 
-const previousClick = jest.fn();
+const previousClick = vi.fn();
 const previousLabel = "previous label";
 const previousUrl = "/previous";
 
