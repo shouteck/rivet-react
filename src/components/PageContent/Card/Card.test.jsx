@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
@@ -122,7 +124,7 @@ describe("<Card />", () => {
   });
   describe("Options", () => {
     it("should activate onClick handler on link if titleUrl is also provided", async () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       const user = userEvent.setup();
       render(
         <Card
@@ -151,7 +153,7 @@ describe("<Card />", () => {
     });
 
     it("should activate onClick handler on button if titleUrl is not provided", async () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       const user = userEvent.setup();
       render(
         <Card
@@ -178,7 +180,7 @@ describe("<Card />", () => {
     });
 
     it("should activate onClick on the entire card if clickable is present", async () => {
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       const user = userEvent.setup();
       render(
         <Card

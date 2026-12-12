@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import React from "react";
@@ -231,7 +233,7 @@ describe("<Step />", () => {
       checkRenderStep();
     });
     it("url is set and click is set, renders as link with click action", () => {
-      const click = jest.fn();
+      const click = vi.fn();
       render(
         <ol>
           <Step

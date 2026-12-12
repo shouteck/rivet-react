@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import user from "@testing-library/user-event";
@@ -14,7 +16,7 @@ const testIds = TestUtils.Alert;
 
 describe("<DismissableAlert />", () => {
   const titleText = "A Test Component";
-  const testDismissBehavior = jest.fn();
+  const testDismissBehavior = vi.fn();
   describe("Dismiss behavior", () => {
     it("should include dismiss button", () => {
       render(

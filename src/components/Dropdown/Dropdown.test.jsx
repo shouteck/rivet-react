@@ -2,13 +2,9 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
-import {
-  fireEvent,
-  getByRole,
-  prettyDOM,
-  render,
-  screen,
-} from "@testing-library/react";
+import { beforeEach, describe, expect, it } from "vitest";
+
+import { fireEvent, getByRole, prettyDOM, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import userEvent from "@testing-library/user-event";
 import React from "react";

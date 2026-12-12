@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import * as React from "react";
 
 import { Button } from "../Button";
@@ -230,7 +232,7 @@ describe("<Dialog />", () => {
 
   describe("onDismiss and closeOnOutsideClickOrEscape Behavior", () => {
     it("should call the onDismiss function if the close button is clicked", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(component({ onDismiss }));
       const button = screen.queryByText("Close", {}).parentNode;
       button.click();
@@ -238,21 +240,21 @@ describe("<Dialog />", () => {
     });
 
     it("should call onDismiss function if closeOnOutsideClickOrEscape is true, user hits the escape key and the dialog is open", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(component({ onDismiss, closeOnOutsideClickOrEscape: true }));
       pressEscapeKey();
       expect(onDismiss).toHaveBeenCalledTimes(1);
     });
 
     it("should not call onDismiss function if the user hits the escape key and closeOnOutsideClickOrEscape is false", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(component({ onDismiss, closeOnOutsideClickOrEscape: false }));
       pressEscapeKey();
       expect(onDismiss).toHaveBeenCalledTimes(0);
     });
 
     it("should not call onDismiss function if the user hits the escape key and the dialog is not open", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(
         component({
           onDismiss,
@@ -265,14 +267,14 @@ describe("<Dialog />", () => {
     });
 
     it("should call onDismiss if the dialog is open and the user clicks outside of the dialog", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(component({ onDismiss, closeOnOutsideClickOrEscape: true }));
       document.body.click();
       expect(onDismiss).toHaveBeenCalledTimes(1);
     });
 
     it("should not call onDismiss if the user taps an unhandled key", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(component({ onDismiss, closeOnOutsideClickOrEscape: true }));
       fireEvent.keyUp(document.body, {
         key: "a",
@@ -282,7 +284,7 @@ describe("<Dialog />", () => {
     });
 
     it("should not call onDismiss if the user clicks inside the dialog", () => {
-      const onDismiss = jest.fn();
+      const onDismiss = vi.fn();
       render(component({ onDismiss, closeOnOutsideClickOrEscape: true }));
       screen.queryByText(defaultTitle, {}).click();
       expect(onDismiss).toHaveBeenCalledTimes(0);

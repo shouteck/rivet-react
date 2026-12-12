@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import React from "react";
@@ -12,7 +14,7 @@ import { TestUtils } from "../../util/TestUtils.js";
 const testIds = TestUtils.Switch
 const customClassName = "custom-style"
 const label = "Test Label"
-const onClick = jest.fn();
+const onClick = vi.fn();
 
 describe("<Switch />", () => {
   describe("Rendering", () => {

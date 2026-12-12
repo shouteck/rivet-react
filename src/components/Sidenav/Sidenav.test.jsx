@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import React from "react";
@@ -401,7 +403,7 @@ describe("<SidenavMenu />", () => {
     });
   });
   it("should respect a SidenavItems onClick handler", async () => {
-    const onClick = jest.fn();
+    const onClick = vi.fn();
     const linkText = "Link Text";
     render(
       <Sidenav label={sideNavLabel}>

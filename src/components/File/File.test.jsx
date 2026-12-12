@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import {
   act,
   fireEvent,
@@ -126,7 +128,7 @@ describe("<File />", () => {
     });
 
     it("calls the user defined onchange function if one is defined", async () => {
-      const onchange = jest.fn();
+      const onchange = vi.fn();
       render(
         <MyFile onChange={onchange} data-testid={TestUtils.File.testId} />,
       );

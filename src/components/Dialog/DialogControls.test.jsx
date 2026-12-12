@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it } from "vitest";
+
 import * as React from "react";
 
 import { Button } from "../Button";

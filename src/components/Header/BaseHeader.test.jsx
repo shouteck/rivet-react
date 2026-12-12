@@ -2,6 +2,8 @@
 Copyright (C) 2018 The Trustees of Indiana University
 SPDX-License-Identifier: BSD-3-Clause
 */
+import { describe, expect, it, vi } from "vitest";
+
 import React from "react";
 import { prettyDOM, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -72,7 +74,7 @@ describe("<BaseHeader />", () => {
 
     it("should attach an onClick handler to the anchor tag, if provided", async () => {
       const user = userEvent.setup();
-      const onClick = jest.fn();
+      const onClick = vi.fn();
       render(
         <BaseHeader
           testMode
